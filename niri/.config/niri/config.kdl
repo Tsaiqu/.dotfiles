@@ -58,7 +58,7 @@ input {
         // off
         natural-scroll
         accel-speed -0.2
-	scroll-factor 0.7
+	// scroll-factor 0.7
         accel-profile "flat"
         // scroll-method "no-scroll"
     }
@@ -310,4 +310,10 @@ window-rule {
     open-focused false
     opacity 1.0
     default-floating-position x=0 y=40 relative-to="bottom"
+}
+
+// Minecraft: bez przezroczystosci
+window-rule {
+    match app-id="^com\\.mojang\\.minecraft$"
+    opacity 1.0
 }
