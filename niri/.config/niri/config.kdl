@@ -314,6 +314,7 @@ window-rule {
 
 // Minecraft: bez przezroczystosci
 window-rule {
-    match app-id="^com\\.mojang\\.minecraft$"
+    // app-id zawiera wersje, np. "Minecraft* 1.21.1"
+    match app-id="^(Minecraft|com\\.mojang\\.minecraft)"
     opacity 1.0
 }
