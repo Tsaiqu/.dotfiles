@@ -14,3 +14,6 @@ herdr/.config/herdr/.~lock.*#
 *.bak
 *.bak-*
 *.backup*
+
+# Claude Code worktrees
+.claude/worktrees/
