@@ -135,7 +135,12 @@ fpath+=~/.zfunc
 
 # SSH agent
 # eval "$(ssh-agent -s)" > /dev/null
-export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
+# gcr-ssh-agent (gnome-keyring) when present, otherwise OpenSSH ssh-agent.socket
+if [[ -S "${XDG_RUNTIME_DIR}/gcr/ssh" ]]; then
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/gcr/ssh"
+else
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
+fi
 
 # Golang
 export PATH="$PATH:/usr/local/go/bin"
